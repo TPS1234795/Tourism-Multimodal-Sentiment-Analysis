@@ -42,22 +42,25 @@ df.to_csv(csv_path, index=False)
 print("\n========== FINAL MODEL COMPARISON ==========")
 print(df.to_string(index=False))
 
-# Accuracy comparison
-plt.figure(figsize=(10, 6))
-bars = plt.bar(df["Model"], df["Accuracy"])
-plt.title("Model Accuracy Comparison")
-plt.ylabel("Test Accuracy")
-plt.xlabel("Models")
-plt.ylim(0, 1)
-plt.xticks(rotation=15, ha="right")
+# 1. Accuracy comparison
+fig, ax = plt.subplots(figsize=(10, 6))
 
-for bar, value in zip(bars, df["Accuracy"]):
-    plt.text(
-        bar.get_x() + bar.get_width() / 2,
-        bar.get_height() + 0.015,
-        f"{value:.2%}",
-        ha="center"
-    )
+bars = ax.bar(df["Model"], df["Accuracy"])
+
+ax.set_title("Model Accuracy Comparison")
+ax.set_ylabel("Test Accuracy")
+ax.set_xlabel("Models")
+ax.set_ylim(0, 0.95)
+ax.set_xticks(range(len(df)))
+ax.set_xticklabels(df["Model"], rotation=15, ha="right")
+
+ax.bar_label(
+    bars,
+    labels=[f"{value:.2%}" for value in df["Accuracy"]],
+    padding=5,
+    fontsize=10,
+    fontweight="bold"
+)
 
 plt.tight_layout()
 plt.savefig(
@@ -66,22 +69,25 @@ plt.savefig(
 )
 plt.close()
 
-# Macro F1 comparison
-plt.figure(figsize=(10, 6))
-bars = plt.bar(df["Model"], df["Macro F1"])
-plt.title("Macro F1-Score Comparison")
-plt.ylabel("Macro F1-Score")
-plt.xlabel("Models")
-plt.ylim(0, 1)
-plt.xticks(rotation=15, ha="right")
+# 2. Macro F1 comparison
+fig, ax = plt.subplots(figsize=(10, 6))
 
-for bar, value in zip(bars, df["Macro F1"]):
-    plt.text(
-        bar.get_x() + bar.get_width() / 2,
-        bar.get_height() + 0.015,
-        f"{value:.2%}",
-        ha="center"
-    )
+bars = ax.bar(df["Model"], df["Macro F1"])
+
+ax.set_title("Macro F1-Score Comparison")
+ax.set_ylabel("Macro F1-Score")
+ax.set_xlabel("Models")
+ax.set_ylim(0, 0.85)
+ax.set_xticks(range(len(df)))
+ax.set_xticklabels(df["Model"], rotation=15, ha="right")
+
+ax.bar_label(
+    bars,
+    labels=[f"{value:.2%}" for value in df["Macro F1"]],
+    padding=5,
+    fontsize=10,
+    fontweight="bold"
+)
 
 plt.tight_layout()
 plt.savefig(
@@ -90,21 +96,52 @@ plt.savefig(
 )
 plt.close()
 
-# Combined comparison chart
+# 3. Combined Accuracy and Macro F1 comparison
 x = np.arange(len(df))
 width = 0.35
 
-plt.figure(figsize=(11, 6))
-plt.bar(x - width / 2, df["Accuracy"], width, label="Accuracy")
-plt.bar(x + width / 2, df["Macro F1"], width, label="Macro F1")
+fig, ax = plt.subplots(figsize=(11, 6))
 
-plt.xticks(x, df["Model"], rotation=15, ha="right")
-plt.ylabel("Score")
-plt.title("Accuracy and Macro F1 Comparison")
-plt.ylim(0, 1)
-plt.legend()
+bars1 = ax.bar(
+    x - width / 2,
+    df["Accuracy"],
+    width,
+    label="Accuracy"
+)
+
+bars2 = ax.bar(
+    x + width / 2,
+    df["Macro F1"],
+    width,
+    label="Macro F1"
+)
+
+# Add exact values above Accuracy bars
+ax.bar_label(
+    bars1,
+    labels=[f"{value:.2%}" for value in df["Accuracy"]],
+    padding=4,
+    fontsize=9,
+    fontweight="bold"
+)
+
+# Add exact values above Macro F1 bars
+ax.bar_label(
+    bars2,
+    labels=[f"{value:.2%}" for value in df["Macro F1"]],
+    padding=4,
+    fontsize=9,
+    fontweight="bold"
+)
+
+ax.set_xticks(x)
+ax.set_xticklabels(df["Model"], rotation=15, ha="right")
+ax.set_ylabel("Score")
+ax.set_title("Accuracy and Macro F1 Comparison")
+ax.set_ylim(0, 0.95)
+ax.legend()
+
 plt.tight_layout()
-
 plt.savefig(
     os.path.join(FIGURES_DIR, "combined_model_comparison.png"),
     dpi=300

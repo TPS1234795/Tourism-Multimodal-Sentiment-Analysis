@@ -36,20 +36,28 @@ df.to_csv(
 print("\nCLASS-WISE PERFORMANCE")
 print(df.to_string(index=False))
 
-# 1. Class-wise metric comparison
+# 1. Class-wise metric comparison with exact values
 x = np.arange(len(classes))
 width = 0.25
 
-plt.figure(figsize=(9, 6))
-plt.bar(x - width, precision, width, label="Precision")
-plt.bar(x, recall, width, label="Recall")
-plt.bar(x + width, f1_score, width, label="F1 Score")
+fig, ax = plt.subplots(figsize=(10, 6))
 
-plt.xticks(x, classes)
-plt.ylim(0, 1)
-plt.ylabel("Score")
-plt.title("Class-wise Sentiment Classification Performance")
-plt.legend()
+bars1 = ax.bar(x - width, precision, width, label="Precision")
+bars2 = ax.bar(x, recall, width, label="Recall")
+bars3 = ax.bar(x + width, f1_score, width, label="F1 Score")
+
+# Add exact numerical values above bars
+ax.bar_label(bars1, fmt="%.2f", padding=4, fontsize=10, fontweight="bold")
+ax.bar_label(bars2, fmt="%.2f", padding=4, fontsize=10, fontweight="bold")
+ax.bar_label(bars3, fmt="%.2f", padding=4, fontsize=10, fontweight="bold")
+
+ax.set_xticks(x)
+ax.set_xticklabels(classes)
+ax.set_ylim(0, 1.12)
+ax.set_ylabel("Score")
+ax.set_title("Class-wise Sentiment Classification Performance")
+ax.legend()
+
 plt.tight_layout()
 plt.savefig(
     os.path.join(FIGURES, "class_wise_performance.png"),
@@ -70,6 +78,7 @@ display = ConfusionMatrixDisplay(
 )
 
 fig, ax = plt.subplots(figsize=(8, 6))
+
 display.plot(
     ax=ax,
     cmap="Blues",
@@ -85,12 +94,25 @@ plt.savefig(
 )
 plt.close()
 
-# 3. Class distribution in test dataset
-plt.figure(figsize=(8, 5))
-plt.bar(classes, support)
-plt.title("Sentiment Class Distribution in Test Dataset")
-plt.xlabel("Sentiment")
-plt.ylabel("Number of Reviews")
+# 3. Class distribution in test dataset with exact values
+fig, ax = plt.subplots(figsize=(8, 5))
+
+bars = ax.bar(classes, support)
+
+# Add exact review counts above bars
+ax.bar_label(
+    bars,
+    labels=[f"{value:,}" for value in support],
+    padding=5,
+    fontsize=12,
+    fontweight="bold"
+)
+
+ax.set_ylim(0, max(support) * 1.15)
+ax.set_title("Sentiment Class Distribution in Test Dataset")
+ax.set_xlabel("Sentiment")
+ax.set_ylabel("Number of Reviews")
+
 plt.tight_layout()
 plt.savefig(
     os.path.join(FIGURES, "test_sentiment_distribution.png"),
