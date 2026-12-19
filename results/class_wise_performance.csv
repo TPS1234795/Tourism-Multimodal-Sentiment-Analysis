@@ -1,0 +1,4 @@
+Sentiment,Precision,Recall,F1 Score,Support
+Negative,0.83,0.78,0.81,1165
+Neutral,0.45,0.39,0.41,628
+Positive,0.86,0.92,0.89,2376

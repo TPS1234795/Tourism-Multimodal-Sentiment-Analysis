@@ -1,0 +1,2 @@
+model,best_C,validation_macro_f1,test_accuracy,test_macro_f1
+TF-IDF + Logistic Regression,0.5,0.7577508122550163,0.8262691893347698,0.7544536735978821

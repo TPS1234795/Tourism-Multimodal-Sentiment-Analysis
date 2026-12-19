@@ -1,0 +1,27 @@
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Secrets and IDE
+.env
+.env.*
+.vscode/
+
+# Raw Yelp datasets
+dataset/raw/*.json
+dataset/raw/yelp_photos/
+
+# Large processed datasets
+dataset/processed/test.csv
+dataset/processed/train.csv
+dataset/processed/validation.csv
+dataset/processed/tourism_reviews.csv
+dataset/processed/tourism_reviews_cleaned.csv
+
+# Temporary files
+*.log
+.ipynb_checkpoints/

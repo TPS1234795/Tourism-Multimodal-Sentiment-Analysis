@@ -1,0 +1,5 @@
+Model,Accuracy,Macro F1
+Text-only SVM,0.811466,0.710414
+Image-only SVM,0.563444,0.285302
+Initial Multimodal,0.807628,0.70331
+Optimized Multimodal,0.8004,0.7032

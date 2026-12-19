@@ -1,0 +1,2 @@
+model,C,neutral_weight,test_accuracy,test_macro_f1
+Optimized TF-IDF + Linear SVM,0.25,4.0,0.8590930514408834,0.7601345228257483
